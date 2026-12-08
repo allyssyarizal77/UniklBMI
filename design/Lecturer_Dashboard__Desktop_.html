@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeachStudio — UniKL BMI Engineering LMS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#004f4f",
+            "status-published": "#1E8E3E",
+            "outline": "#747783",
+            "on-primary-container": "#89abff",
+            "surface-dim": "#d8dadd",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f05",
+            "on-surface": "#191c1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "surface-bright": "#f7f9fc",
+            "status-draft": "#64748B",
+            "on-surface-variant": "#434651",
+            "secondary-fixed": "#7df5f5",
+            "surface-container": "#eceef1",
+            "on-secondary-container": "#006e6e",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1e",
+            "on-primary-fixed-variant": "#174393",
+            "outline-variant": "#c4c6d3",
+            "surface-container-lowest": "#ffffff",
+            "status-ai-unreviewed": "#B26A00",
+            "inverse-surface": "#2d3133",
+            "secondary-fixed-dim": "#5dd9d8",
+            "secondary-container": "#7af2f2",
+            "surface-variant": "#e0e3e6",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#e6e8eb",
+            "surface": "#f7f9fc",
+            "primary": "#002764",
+            "background": "#f7f9fc",
+            "tertiary": "#4e1a00",
+            "surface-tint": "#355bac",
+            "secondary": "#006a6a",
+            "inverse-primary": "#b1c5ff",
+            "danger": "#C5221F",
+            "primary-fixed": "#dae2ff",
+            "tertiary-fixed": "#ffdbcd",
+            "surface-container-highest": "#e0e3e6",
+            "status-archived": "#475569",
+            "success": "#1E8E3E",
+            "on-secondary-fixed": "#002020",
+            "surface-container-low": "#f2f4f7",
+            "inverse-on-surface": "#eff1f4",
+            "warning": "#B26A00",
+            "status-reviewed": "#0B3C8C",
+            "primary-fixed-dim": "#b1c5ff",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#fa9161",
+            "primary-container": "#0b3c8c",
+            "on-primary-fixed": "#001946",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#722900",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#360f00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "code-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .dark .glass-panel {
+      background: rgba(45, 49, 51, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ambient-canvas {
+      background-color: #f7f9fc;
+      background-image:
+        radial-gradient(at 12% 15%, rgba(11, 60, 140, 0.08) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(0, 106, 106, 0.08) 0px, transparent 44%),
+        radial-gradient(at 78% 85%, rgba(11, 60, 140, 0.05) 0px, transparent 50%);
+    }
+    .dark .ambient-canvas {
+      background-color: #191c1e;
+      background-image:
+        radial-gradient(at 12% 15%, rgba(177, 197, 255, 0.08) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, rgba(93, 217, 216, 0.06) 0px, transparent 44%);
+    }
+  </style>
+</head>
+<body class="ambient-canvas text-on-surface dark:text-inverse-on-surface font-body-md text-body-md min-h-screen antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Left SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col w-64 h-screen sticky top-0 px-space-md py-space-lg bg-surface/75 dark:bg-inverse-surface/75 backdrop-blur-md border-r border-outline-variant/50 dark:border-outline/30 shadow-sm dark:shadow-none shrink-0 z-30">
+<!-- Replaceable UniKL BMI Logo Slot -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/60 dark:bg-primary-container/40 flex items-center justify-center overflow-hidden border border-outline-variant/40 shrink-0">
+<img class="w-full h-full object-cover" data-alt="Minimalist institutional emblem for UniKL BMI Engineering LMS featuring deep blue geometric circuit lines and a clean white background, crisp corporate modern academic aesthetic, high-key lighting, subtle glassmorphism depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvjnzdsxXiK3QWTBacHy89n5S8e-dGac7hGjtG5O9Gu9Ohqv3n2JbZ2BXVBYUfmA_SbLExKb8aW4m-oKumCpAfEfYUmnR_-nljB0_kveOCOiaFgtplZBCX1mSHxQyrVdviP7qKIs_PphEULuRRtDLpdwnSfN41-a92BQFaSWuMwAkdEfi4GNeSx76H9x987zTTczHHmtT5pG8L73INNpa3l7f0f4JRgeDgTWrl8EA"/>
+</div>
+<div class="flex flex-col">
+<span class="text-title-md font-title-md font-bold text-primary dark:text-inverse-primary leading-tight">UniKL BMI</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant">Engineering LMS</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Sidebar" class="flex-1 flex flex-col gap-1.5">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-semibold border-l-2 border-primary dark:border-inverse-primary pl-3 bg-primary-fixed/30 dark:bg-primary-container/20 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">local_library</span>
+<span>Programme Library</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Review Queue</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-status-ai-unreviewed/15 text-status-ai-unreviewed">7</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>AI Activity</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+</nav>
+<!-- Bottom Co-pilot Status Pill -->
+<div class="mt-auto pt-4 border-t border-outline-variant/40 dark:border-outline/30">
+<div class="glass-panel rounded-xl p-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<div class="min-w-0">
+<p class="text-label-sm font-label-sm text-on-surface dark:text-inverse-on-surface truncate">AI Co-pilot Ready</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant text-[11px] truncate">OBE &amp; CLO aligned</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-space-lg h-16 bg-surface/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-sm dark:shadow-none">
+<!-- Left: Mobile Logo + TeachStudio Title -->
+<div class="flex items-center gap-3">
+<button aria-label="Open menu" class="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container/60" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight">TeachStudio</span>
+</div>
+<!-- Right: Search bar, EN/BM toggle, Dark mode toggle, Lecturer profile 'Aina' -->
+<div class="flex items-center gap-3 md:gap-4">
+<!-- Search Bar (on_right) -->
+<div class="hidden sm:flex items-center relative w-56 lg:w-72">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-lowest/80 dark:bg-inverse-surface/80 border border-outline-variant/60 dark:border-outline/40 text-body-md font-body-md text-on-surface dark:text-inverse-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search courses, CLOs, drafts..." type="search"/>
+</div>
+<!-- EN / BM Toggle -->
+<button class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface transition-all duration-200 active:scale-95" id="langToggle" title="Switch Language" type="button">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+<span class="text-label-sm font-label-sm font-semibold" id="langLabel">EN</span>
+</button>
+<!-- Dark Mode Toggle -->
+<button aria-label="Toggle dark mode" class="p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface transition-all duration-200 active:scale-95" id="themeToggle" type="button">
+<span class="material-symbols-outlined text-[20px]" id="themeIcon">dark_mode</span>
+</button>
+<!-- Lecturer Profile 'Aina' -->
+<div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant/50 dark:border-outline/30">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant/60" data-alt="Warm, professional portrait of Aina, a Malaysian female engineering lecturer in her 30s wearing smart academic attire, soft natural daylight, clean light-mode university studio background with subtle deep blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoJHBqS607_57g_PtvUf8wESzdslnkiAvlaJA0eNZzaGGOA6yPnV427cza7vCmvDTtU-wjD444fw8nW6u4ytfLp55E7cFciNnITJ-oJKm1xEZ-7lvY879O1kIbXwJb-pxpTWVYgPeqwT6IXGHMg163T2mwP29RvlTaId-dY-Ldsg2STshmFgsqCnoq6Q7pmff3HitYQg3XkrOHH-CHZg476v5CsOhBmZPlcrJLr2Q"/>
+<span class="hidden sm:inline text-label-lg font-label-lg text-on-surface dark:text-inverse-on-surface">Aina</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 px-space-md md:px-space-lg py-space-lg max-w-7xl w-full mx-auto space-y-8">
+<!-- Greeting & Semester Switcher -->
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface dark:text-inverse-on-surface">Good morning, Aina</h1>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant mt-1">Here is your teaching overview and AI review queue for this week.</p>
+</div>
+<!-- Semester Switcher -->
+<div class="relative inline-block self-start sm:self-auto">
+<button class="glass-panel flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-label-lg font-label-lg text-primary dark:text-inverse-primary hover:bg-surface-container-lowest/90 transition-all duration-200 active:scale-95" id="semesterBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span id="semesterLabel">Feb 2027</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-44 glass-panel rounded-xl shadow-lg py-1.5 z-30" id="semesterMenu">
+<button class="w-full text-left px-4 py-2 text-label-lg font-label-lg text-primary font-semibold hover:bg-primary-fixed/30" data-sem="Feb 2027" type="button">Feb 2027</button>
+<button class="w-full text-left px-4 py-2 text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container/60" data-sem="Sep 2026" type="button">Sep 2026</button>
+<button class="w-full text-left px-4 py-2 text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container/60" data-sem="Feb 2026" type="button">Feb 2026</button>
+</div>
+</div>
+</section>
+<!-- Three Glassmorphic Summary Cards -->
+<section aria-label="Summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1: To review (7) -->
+<div class="glass-panel rounded-xl p-space-lg flex flex-col justify-between gap-4 hover:shadow-md transition-all duration-200">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant">Action required</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface mt-1">To review (7)</h2>
+</div>
+<div class="w-10 h-10 rounded-xl bg-status-ai-unreviewed/10 text-status-ai-unreviewed flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">fact_check</span>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2 border-t border-outline-variant/40 dark:border-outline/30">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-status-ai-unreviewed/10 text-status-ai-unreviewed">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                AI drafts: 5
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-primary dark:text-inverse-primary">
+                Questions: 2
+              </span>
+</div>
+</div>
+<!-- Card 2: This week -->
+<div class="glass-panel rounded-xl p-space-lg flex flex-col justify-between gap-4 hover:shadow-md transition-all duration-200">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant">Upcoming schedule</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface mt-1">This week</h2>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 text-primary-container dark:text-inverse-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">event_upcoming</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40 dark:border-outline/30">
+<span class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface font-medium">Quiz W3 • Due Fri</span>
+<span class="text-label-sm font-label-sm text-secondary font-medium">3 courses active</span>
+</div>
+</div>
+<!-- Card 3: Attention -->
+<div class="glass-panel rounded-xl p-space-lg flex flex-col justify-between gap-4 hover:shadow-md transition-all duration-200">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-label-sm font-label-sm text-on-surface-variant dark:text-surface-variant">Quality &amp; CLO check</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface mt-1">Attention</h2>
+</div>
+<div class="w-10 h-10 rounded-xl bg-warning/10 text-warning flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">flag</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40 dark:border-outline/30">
+<span class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface">2 items flagged for review</span>
+<a class="text-label-lg font-label-lg text-primary-container dark:text-inverse-primary hover:underline" href="#">Inspect</a>
+</div>
+</div>
+</section>
+<!-- My Courses Grid -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface">My Courses</h2>
+<a class="text-label-lg font-label-lg text-primary-container dark:text-inverse-primary hover:underline flex items-center gap-1" href="#">
+<span>View all</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- Course 1: Circuit Theory -->
+<article class="glass-panel rounded-xl p-space-lg flex flex-col justify-between gap-5 hover:shadow-md transition-all duration-200 cursor-pointer group">
+<div class="space-y-3">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-status-published/15 text-status-published">
+<span class="w-1.5 h-1.5 rounded-full bg-status-published"></span>
+                    Published
+                  </span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">more_horiz</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface group-hover:text-primary-container dark:group-hover:text-inverse-primary transition-colors">Circuit Theory</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant mt-1">Diploma EEET • Wk 3/14</p>
+</div>
+</div>
+<div class="space-y-2 pt-3 border-t border-outline-variant/40 dark:border-outline/30">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface-variant dark:text-surface-variant">CLO Attainment</span>
+<span class="text-on-surface dark:text-inverse-on-surface font-semibold">CLO 80%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high dark:bg-inverse-surface overflow-hidden">
+<div class="h-full rounded-full bg-status-published" style="width: 80%;"></div>
+</div>
+</div>
+</article>
+<!-- Course 2: Electronic Devices -->
+<article class="glass-panel rounded-xl p-space-lg flex flex-col justify-between gap-5 hover:shadow-md transition-all duration-200 cursor-pointer group">
+<div class="space-y-3">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-status-reviewed/10 text-status-reviewed dark:text-inverse-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-status-reviewed"></span>
+                    Reviewed
+                  </span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">more_horiz</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface group-hover:text-primary-container dark:group-hover:text-inverse-primary transition-colors">Electronic Devices</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant mt-1">Diploma EEET • Wk 3/14</p>
+</div>
+</div>
+<div class="space-y-2 pt-3 border-t border-outline-variant/40 dark:border-outline/30">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface-variant dark:text-surface-variant">CLO Attainment</span>
+<span class="text-on-surface dark:text-inverse-on-surface font-semibold">CLO 74%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high dark:bg-inverse-surface overflow-hidden">
+<div class="h-full rounded-full bg-status-reviewed" style="width: 74%;"></div>
+</div>
+</div>
+</article>
+<!-- Course 3: Power Electronics -->
+<article class="glass-panel rounded-xl p-space-lg flex flex-col justify-between gap-5 hover:shadow-md transition-all duration-200 cursor-pointer group">
+<div class="space-y-3">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-status-ai-unreviewed/15 text-status-ai-unreviewed">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                    AI draft ✨
+                  </span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-hover:text-primary transition-colors">more_horiz</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface dark:text-inverse-on-surface group-hover:text-primary-container dark:group-hover:text-inverse-primary transition-colors">Power Electronics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant mt-1">B.EngTech Electrical • Wk 2/14</p>
+</div>
+</div>
+<div class="space-y-2 pt-3 border-t border-outline-variant/40 dark:border-outline/30">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface-variant dark:text-surface-variant">Needs lecturer review</span>
+<span class="text-status-ai-unreviewed font-semibold">Pending</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high dark:bg-inverse-surface overflow-hidden">
+<div class="h-full rounded-full bg-status-ai-unreviewed" style="width: 35%;"></div>
+</div>
+</div>
+</article>
+<!-- + New course glassmorphic action card -->
+<button class="glass-panel rounded-xl p-space-lg flex flex-col items-center justify-center gap-3 min-h-[180px] border-dashed border-2 border-outline-variant dark:border-outline/50 hover:border-primary-container hover:bg-primary-fixed/20 dark:hover:bg-primary-container/20 transition-all duration-200 active:scale-95 group" type="button">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 text-primary-container dark:text-inverse-primary flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</div>
+<span class="font-title-md text-title-md text-primary-container dark:text-inverse-primary">+ New course</span>
+<span class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant text-center">Create from syllabus or AI template</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    // EN / BM Language Toggle
+    const langToggle = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+    langToggle.addEventListener('click', () => {
+      langLabel.textContent = langLabel.textContent === 'EN' ? 'BM' : 'EN';
+    });
+
+    // Dark Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlEl = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+
+    // Semester Switcher Dropdown
+    const semesterBtn = document.getElementById('semesterBtn');
+    const semesterMenu = document.getElementById('semesterMenu');
+    const semesterLabel = document.getElementById('semesterLabel');
+    semesterBtn.addEventListener('click', () => {
+      semesterMenu.classList.toggle('hidden');
+    });
+    semesterMenu.querySelectorAll('button[data-sem]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        semesterLabel.textContent = btn.getAttribute('data-sem');
+        semesterMenu.classList.add('hidden');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!semesterBtn.contains(e.target) && !semesterMenu.contains(e.target)) {
+        semesterMenu.classList.add('hidden');
+      }
+    });
+  </script>
+</body></html>

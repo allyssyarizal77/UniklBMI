@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OBE Analytics &amp; Attainment — TeachStudio | UniKL BMI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#004f4f",
+            "status-published": "#1E8E3E",
+            "outline": "#747783",
+            "on-primary-container": "#89abff",
+            "surface-dim": "#d8dadd",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f05",
+            "on-surface": "#191c1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "surface-bright": "#f7f9fc",
+            "status-draft": "#64748B",
+            "on-surface-variant": "#434651",
+            "secondary-fixed": "#7df5f5",
+            "surface-container": "#eceef1",
+            "on-secondary-container": "#006e6e",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1e",
+            "on-primary-fixed-variant": "#174393",
+            "outline-variant": "#c4c6d3",
+            "surface-container-lowest": "#ffffff",
+            "status-ai-unreviewed": "#B26A00",
+            "inverse-surface": "#2d3133",
+            "secondary-fixed-dim": "#5dd9d8",
+            "secondary-container": "#7af2f2",
+            "surface-variant": "#e0e3e6",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#e6e8eb",
+            "surface": "#f7f9fc",
+            "primary": "#002764",
+            "background": "#f7f9fc",
+            "tertiary": "#4e1a00",
+            "surface-tint": "#355bac",
+            "secondary": "#006a6a",
+            "inverse-primary": "#b1c5ff",
+            "danger": "#C5221F",
+            "primary-fixed": "#dae2ff",
+            "tertiary-fixed": "#ffdbcd",
+            "surface-container-highest": "#e0e3e6",
+            "status-archived": "#475569",
+            "success": "#1E8E3E",
+            "on-secondary-fixed": "#002020",
+            "surface-container-low": "#f2f4f7",
+            "inverse-on-surface": "#eff1f4",
+            "warning": "#B26A00",
+            "status-reviewed": "#0B3C8C",
+            "primary-fixed-dim": "#b1c5ff",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#fa9161",
+            "primary-container": "#0b3c8c",
+            "on-primary-fixed": "#001946",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#722900",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#360f00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "code-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .glass-elevated {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen relative overflow-x-hidden">
+<!-- Ambient Atmospheric Canvas -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-secondary/10 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-primary-fixed/30 blur-3xl"></div>
+</div>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col w-64 h-screen sticky top-0 px-space-md py-space-lg bg-surface/75 dark:bg-inverse-surface/75 backdrop-blur-md border-r border-outline-variant/50 dark:border-outline/30 shadow-sm dark:shadow-none shrink-0 z-30">
+<!-- Institute Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img alt="UniKL BMI institute logo" class="w-10 h-10 rounded-lg object-cover border border-outline-variant/40 shadow-sm shrink-0" data-alt="A clean, modern institutional crest for UniKL BMI Engineering LMS featuring minimalist geometric circuit lines and an academic shield in deep navy blue and teal on a crisp white background, lit with soft studio lighting in a corporate modern glassmorphism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbEOiwQeQpmP8hbV-Q_IV5rSxgEqy0yx9sw73hOdJcmgP5lHTaGxIIjn1cDGK3gXHtMsATf8HaXfib-qUI0vF_jkvSUAgfDk4oKFVd5i0XCoLTQUsdNDP0ekMvnARcbD7zPTkfRXSHc__GTj3L6kM2HEtQ8ctmNyeL0p7hdWMAickFVZ2Cblmz7IPgSuL2kP6SHJaFCs9N4hraNbXVWtlDMr9vtSnvpgoOS75h0vw"/>
+<div class="min-w-0">
+<div class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary truncate">UniKL BMI</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Engineering LMS</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Sidebar Navigation" class="flex flex-col gap-1.5 flex-1">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg font-label-lg text-label-lg text-primary dark:text-inverse-primary font-semibold border-l-2 border-primary dark:border-inverse-primary pl-3 bg-primary-fixed/30 hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 transition-all duration-200 active:scale-95" href="#dashboard">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#my-courses">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#programme-library">
+<span class="material-symbols-outlined text-[20px]">local_library</span>
+<span>Programme Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#review-queue">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Review Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#ai-activity">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>AI Activity</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#admin">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+</nav>
+<!-- Bottom Academic Term Pill -->
+<div class="mt-auto pt-4 border-t border-outline-variant/40">
+<div class="glass-panel rounded-xl p-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface font-semibold truncate">MQA / ETAC Ready</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Cycle Feb 2027</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-space-lg h-16 bg-surface/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight">TeachStudio</span>
+<span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed/60 text-on-primary-fixed-variant">OBE Analytics</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- Search Bar on Right -->
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/60 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search CLOs, items, or students..." type="text"/>
+</div>
+<!-- Trailing Icon Actions -->
+<button aria-label="Translate" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">translate</span>
+</button>
+<button aria-label="Dark mode" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+</button>
+<!-- Profile Avatar -->
+<img alt="Lecturer profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant/60 shadow-sm" data-alt="A professional portrait of an engineering university lecturer in smart-casual academic attire, smiling warmly in a bright modern university office with soft natural daylight, framed cleanly in a calm corporate glassmorphism aesthetic with subtle deep blue and neutral slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCVOhHgq-PsYwaxvLqPqznKK2uweu1ExKGgBvntH8nNSGfQxga5VLmOSJoBbnCmYhuT8TXXmtqWA6U-HK-xFx6uzWch6k1m8PUxxACYyna-yFlhABPagGcU5Ge1FhmmTwqbk3zbZve6MP2GyYu_fkrNSleIxGDUT62YvP-lNm4YnzSOH_tTIAVs0Z__xO9V6tfloUqNxYhf0oChYyIo5v4RTcLtq1lMtEBEtg2j_U"/>
+</div>
+</header>
+<!-- Workspace Canvas -->
+<main class="flex-1 p-space-md lg:p-space-lg max-w-[1440px] w-full mx-auto space-y-space-lg">
+<!-- Course Header -->
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-status-published/10 text-status-published">
+<span class="w-1.5 h-1.5 rounded-full bg-status-published"></span>
+                Active Offering
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">EEET1023 • Section 01 &amp; 02</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Circuit Theory (Diploma EEET) • Feb 2027</h1>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 transition-all duration-200 active:scale-95 shrink-0" id="export-pdf-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+<span>Export Evidence Pack (PDF)</span>
+</button>
+</section>
+<!-- Top KPI Glassmorphic Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- KPI 1: Mean Score -->
+<div class="glass-panel rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Mean Score</span>
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-headline-lg text-headline-lg text-on-surface">74.2%</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-status-published/10 text-status-published">+3.4%</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Across 142 enrolled students</p>
+</div>
+<!-- KPI 2: Pass Rate -->
+<div class="glass-panel rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Pass Rate</span>
+<div class="w-9 h-9 rounded-lg bg-status-published/15 text-status-published flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-headline-lg text-headline-lg text-on-surface">88%</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-status-published/10 text-status-published">125 / 142</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Target threshold ≥ 80%</p>
+</div>
+<!-- KPI 3: CLO Target Met -->
+<div class="glass-panel rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">CLO Target Met</span>
+<div class="w-9 h-9 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">target</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">4/4 CLOs ≥ 50%</span>
+</div>
+<p class="font-label-sm text-label-sm text-status-published font-medium">All course outcomes achieved</p>
+</div>
+<!-- KPI 4: Submission Rate -->
+<div class="glass-panel rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Submission Rate</span>
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+</div>
+<div class="flex items-baseline gap-2.5">
+<span class="font-headline-lg text-headline-lg text-on-surface">96%</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant">W3 Check-in</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">136 / 142 scripts graded</p>
+</div>
+</section>
+<!-- Main Grid: Left CLO & PLO Attainment + Right Item Analysis -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Glassmorphic Panel: CLO & PLO Attainment -->
+<div class="lg:col-span-5 glass-panel rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-6">
+<div>
+<div class="flex items-center justify-between gap-2 mb-1">
+<h2 class="font-title-md text-title-md text-on-surface">CLO &amp; PLO Attainment</h2>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-fixed/60 text-on-primary-fixed-variant">
+                  50% Threshold
+                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Cohort attainment against institutional minimum</p>
+</div>
+<!-- Bar Chart with 50% Threshold Line -->
+<div class="relative pt-4 pb-2 space-y-4">
+<!-- 50% Threshold Vertical Marker -->
+<div class="absolute top-0 bottom-0 left-1/2 border-l-2 border-dashed border-danger/60 pointer-events-none z-10">
+<span class="absolute -top-1 -translate-x-1/2 px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">50%</span>
+</div>
+<!-- CLO1: 82% -->
+<div class="space-y-1.5 relative z-20">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface">CLO1 <span class="text-on-surface-variant font-normal">• DC/AC Fundamentals</span></span>
+<span class="font-code-md text-code-md font-semibold text-primary-container">82%</span>
+</div>
+<div class="w-full h-3.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary-container transition-all duration-500" style="width: 82%;"></div>
+</div>
+</div>
+<!-- CLO2: 76% -->
+<div class="space-y-1.5 relative z-20">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface">CLO2 <span class="text-on-surface-variant font-normal">• Nodal &amp; Mesh Analysis</span></span>
+<span class="font-code-md text-code-md font-semibold text-primary-container">76%</span>
+</div>
+<div class="w-full h-3.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary-container transition-all duration-500" style="width: 76%;"></div>
+</div>
+</div>
+<!-- CLO3: 68% -->
+<div class="space-y-1.5 relative z-20">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface">CLO3 <span class="text-on-surface-variant font-normal">• Transient Circuits</span></span>
+<span class="font-code-md text-code-md font-semibold text-secondary">68%</span>
+</div>
+<div class="w-full h-3.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-secondary transition-all duration-500" style="width: 68%;"></div>
+</div>
+</div>
+<!-- CLO4: 71% -->
+<div class="space-y-1.5 relative z-20">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface">CLO4 <span class="text-on-surface-variant font-normal">• Lab Simulation</span></span>
+<span class="font-code-md text-code-md font-semibold text-primary-container">71%</span>
+</div>
+<div class="w-full h-3.5 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary-container transition-all duration-500" style="width: 71%;"></div>
+</div>
+</div>
+</div>
+<!-- PLO1 / PLO2 Roll-up -->
+<div class="pt-4 border-t border-outline-variant/50 grid grid-cols-2 gap-3">
+<div class="rounded-xl bg-surface-container-low/80 p-3.5 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">PLO1 Roll-up</span>
+<span class="font-label-sm text-label-sm text-status-published font-semibold">Met</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">79.0%</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Knowledge (CLO1, CLO2)</p>
+</div>
+<div class="rounded-xl bg-surface-container-low/80 p-3.5 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">PLO2 Roll-up</span>
+<span class="font-label-sm text-label-sm text-status-published font-semibold">Met</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">69.5%</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Problem Analysis (CLO3, CLO4)</p>
+</div>
+</div>
+</div>
+<!-- Right Glassmorphic Panel: Item Analysis (W3 Check-in) -->
+<div class="lg:col-span-7 glass-panel rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Item Analysis (W3 Check-in)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Difficulty Index (<span class="font-code-md text-code-md">p</span>) &amp; Discrimination Index (<span class="font-code-md text-code-md">D</span>) • 2 items flagged</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-3.5 py-2 min-h-[44px] rounded-lg bg-surface-container-lowest/90 border border-outline-variant text-primary-container font-label-lg text-label-lg hover:bg-primary-fixed/30 transition-all duration-200 active:scale-95 shrink-0" id="send-review-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+<span>Send to Bank for Review</span>
+</button>
+</div>
+<!-- Item Analysis Table -->
+<div class="overflow-x-auto rounded-lg border border-outline-variant/50 bg-surface-container-lowest/60">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 bg-surface-container-low/70">
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant">Item</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant">Topic / CLO</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant text-right">Difficulty (p)</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant text-right">Discrimination (D)</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40">
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-semibold text-on-surface">Q1</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">Ohm's Law &amp; Power (CLO1)</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.78</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.42</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-status-published/10 text-status-published">Healthy</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-semibold text-on-surface">Q2</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">KVL Loop Equations (CLO1)</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.64</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.38</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-status-published/10 text-status-published">Healthy</span>
+</td>
+</tr>
+<!-- Flagged Item 1: p < 0.2 -->
+<tr class="bg-error-container/30 hover:bg-error-container/45 transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-semibold text-on-error-container">Q3</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface font-medium">Supernode Dependent Source (CLO2)</td>
+<td class="py-3 px-4 font-code-md text-code-md font-bold text-danger text-right">0.16</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.29</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+                        Flagged (p &lt; 0.2)
+                      </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-semibold text-on-surface">Q4</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">Thevenin Equivalent (CLO2)</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.55</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.46</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-status-published/10 text-status-published">Healthy</span>
+</td>
+</tr>
+<!-- Flagged Item 2: D < 0.2 -->
+<tr class="bg-tertiary-fixed/40 hover:bg-tertiary-fixed/60 transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-semibold text-on-tertiary-fixed-variant">Q5</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface font-medium">RC Time Constant Graph (CLO3)</td>
+<td class="py-3 px-4 font-code-md text-code-md text-on-surface text-right">0.51</td>
+<td class="py-3 px-4 font-code-md text-code-md font-bold text-warning text-right">0.14</td>
+<td class="py-3 px-4 text-right">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">flag</span>
+                        Flagged (D &lt; 0.2)
+                      </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span>Psychometric standard: 0.20 ≤ p ≤ 0.85, D ≥ 0.20</span>
+<span>n = 136 responses</span>
+</div>
+</div>
+</section>
+<!-- Bottom Glassmorphic Card: CQI Notes (Continuous Quality Improvement) -->
+<section class="glass-panel rounded-xl p-space-lg shadow-sm space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/60 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">CQI Notes (Continuous Quality Improvement)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Editable action items for next offering (Aug 2027)</p>
+</div>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-surface-container-lowest/90 border border-outline-variant text-primary-container font-label-lg text-label-lg hover:bg-primary-fixed/30 transition-all duration-200 active:scale-95 self-start sm:self-auto" id="add-cqi-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Action Item</span>
+</button>
+</div>
+<ul class="space-y-2.5" id="cqi-list">
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/40">
+<input class="mt-1 w-4 h-4 rounded text-primary-container border-outline focus:ring-primary-container" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest px-1 -mx-1 rounded" contenteditable="true">Revise Q3 (Supernode Dependent Source) wording and add a worked step-by-step example in Week 2 tutorial slides.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target: CLO2 • Owner: Dr. A. Rahman</span>
+</div>
+</li>
+<li class="flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/40">
+<input class="mt-1 w-4 h-4 rounded text-primary-container border-outline focus:ring-primary-container" type="checkbox"/>
+<div class="flex-1 min-w-0">
+<p class="font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest px-1 -mx-1 rounded" contenteditable="true">Replace Q5 distractor options to improve discrimination index (D &lt; 0.2) before banking for Aug 2027.</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target: CLO3 • Owner: Course Coordinator</span>
+</div>
+</li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl glass-elevated shadow-lg border border-outline-variant/60 text-on-surface font-label-lg text-label-lg" id="toast">
+<span class="material-symbols-outlined text-[20px] text-status-published">check_circle</span>
+<span id="toast-msg">Action completed</span>
+</div>
+<script>
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimer;
+
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    document.getElementById('export-pdf-btn').addEventListener('click', () => {
+      showToast('Generating OBE Evidence Pack (PDF) for Circuit Theory...');
+    });
+
+    document.getElementById('send-review-btn').addEventListener('click', () => {
+      showToast('2 flagged items (Q3, Q5) sent to Question Bank Review Queue.');
+    });
+
+    document.getElementById('add-cqi-btn').addEventListener('click', () => {
+      const list = document.getElementById('cqi-list');
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-3 p-3 rounded-lg bg-surface-container-lowest/70 border border-outline-variant/40';
+      li.innerHTML = `
+        <input type="checkbox" class="mt-1 w-4 h-4 rounded text-primary-container border-outline focus:ring-primary-container">
+        <div class="flex-1 min-w-0">
+          <p contenteditable="true" class="font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest px-1 -mx-1 rounded">New CQI action item — click to edit...</p>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Target: CLO1–CLO4 • Owner: Lecturer</span>
+        </div>
+      `;
+      list.appendChild(li);
+      li.querySelector('p').focus();
+    });
+  </script>
+</body></html>

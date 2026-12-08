@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TeachStudio — AI Material Studio | UniKL BMI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#004f4f",
+            "status-published": "#1E8E3E",
+            "outline": "#747783",
+            "on-primary-container": "#89abff",
+            "surface-dim": "#d8dadd",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#7b2f05",
+            "on-surface": "#191c1e",
+            "tertiary-fixed-dim": "#ffb596",
+            "surface-bright": "#f7f9fc",
+            "status-draft": "#64748B",
+            "on-surface-variant": "#434651",
+            "secondary-fixed": "#7df5f5",
+            "surface-container": "#eceef1",
+            "on-secondary-container": "#006e6e",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1e",
+            "on-primary-fixed-variant": "#174393",
+            "outline-variant": "#c4c6d3",
+            "surface-container-lowest": "#ffffff",
+            "status-ai-unreviewed": "#B26A00",
+            "inverse-surface": "#2d3133",
+            "secondary-fixed-dim": "#5dd9d8",
+            "secondary-container": "#7af2f2",
+            "surface-variant": "#e0e3e6",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#e6e8eb",
+            "surface": "#f7f9fc",
+            "primary": "#002764",
+            "background": "#f7f9fc",
+            "tertiary": "#4e1a00",
+            "surface-tint": "#355bac",
+            "secondary": "#006a6a",
+            "inverse-primary": "#b1c5ff",
+            "danger": "#C5221F",
+            "primary-fixed": "#dae2ff",
+            "tertiary-fixed": "#ffdbcd",
+            "surface-container-highest": "#e0e3e6",
+            "status-archived": "#475569",
+            "success": "#1E8E3E",
+            "on-secondary-fixed": "#002020",
+            "surface-container-low": "#f2f4f7",
+            "inverse-on-surface": "#eff1f4",
+            "warning": "#B26A00",
+            "status-reviewed": "#0B3C8C",
+            "primary-fixed-dim": "#b1c5ff",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#fa9161",
+            "primary-container": "#0b3c8c",
+            "on-primary-fixed": "#001946",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#722900",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#360f00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-lg-mobile": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Inter"
+            ],
+            "code-md": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.005em",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "code-md": [
+              "13px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+    .glass-elevated {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen relative overflow-x-hidden">
+<!-- Ambient Atmospheric Canvas -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-container/10 blur-3xl"></div>
+<div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-secondary/10 blur-3xl"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-primary-fixed/30 blur-3xl"></div>
+</div>
+<div class="relative z-10 flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col w-64 h-screen sticky top-0 px-space-md py-space-lg bg-surface/75 dark:bg-inverse-surface/75 backdrop-blur-md border-r border-outline-variant/50 dark:border-outline/30 shadow-sm dark:shadow-none shrink-0">
+<!-- Institute Header -->
+<div class="flex items-center gap-3 px-2 mb-8">
+<img class="w-10 h-10 rounded-xl object-cover shadow-sm shrink-0" data-alt="A clean, modern institutional emblem for UniKL BMI Engineering LMS featuring geometric circuit lines and a deep navy blue crest on a crisp white background, lit with soft studio lighting in a minimalist corporate academic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClFs736THAXSILSIwR4CPXBuVmAoN-qzmCmKbnUGH5kP3eOhfSraCcc__MYxn0rQgyDbH0yAuzoqAOtDxmASjPvlvingm5CcS3VDKpZJMrYCLjkuNIhz6JuWLW3wHTq9negK06KAqs6kLKKN4vKGM_sAkE0BVnucSLCIipGIHov34cYEX7rqYWn8492-EkccszK4RMtsUS7STP-4wxP0b5IPGa9Bc7_UJCFcIPjss"/>
+<div class="min-w-0">
+<div class="text-title-md font-title-md font-bold text-primary dark:text-inverse-primary truncate">UniKL BMI</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant truncate">Engineering LMS</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-1.5 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary font-semibold border-l-2 border-primary dark:border-inverse-primary pl-3 bg-primary-fixed/40 hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span>My Courses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="local_library">local_library</span>
+<span>Programme Library</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="fact_check">fact_check</span>
+<span>Review Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_awesome">auto_awesome</span>
+<span>AI Activity</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container/60 dark:hover:bg-surface-container-high/20 hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+</nav>
+<!-- Bottom Quick Info -->
+<div class="mt-auto pt-4 border-t border-outline-variant/40">
+<div class="glass-panel rounded-xl p-3">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">AI Credits</span>
+<span class="text-label-sm font-label-sm font-semibold text-secondary">84% left</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-4/5 bg-secondary rounded-full"></div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-20 flex justify-between items-center w-full px-space-lg h-16 bg-surface/75 dark:bg-inverse-surface/75 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<button class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container/60" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight">TeachStudio</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar on Right -->
+<div class="hidden md:flex items-center bg-surface-container-lowest/80 border border-outline-variant/60 rounded-xl px-3 py-1.5 w-64 focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none p-0 text-body-md font-body-md text-on-surface placeholder-on-surface-variant focus:ring-0 w-full" placeholder="Search courses, blocks, CLOs..." type="text"/>
+</div>
+<!-- Trailing Icon Actions -->
+<button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface transition-all duration-200 active:scale-95" title="Translate" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="translate">translate</span>
+</button>
+<button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface transition-all duration-200 active:scale-95" title="Toggle Dark Mode" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="dark_mode">dark_mode</span>
+</button>
+<!-- Profile Avatar -->
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant/60 shadow-sm cursor-pointer" data-alt="Professional portrait of a Malaysian university engineering lecturer in smart business attire, standing in a bright modern academic office with soft natural daylight, calm and approachable expression, high-key clean light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2WTUs66miJfnOEkRYLTeo08WQIOQkdznnKnBF8quvZItDJ3l5DbEI1BnSyouoDPhaeF5jwPrFXPU8LQPDe-3KV4eZrSi6xcV2nUbhBA40JO6SvG8jIez320fCvN7PdVDgC5FO2UvdRRncvhRJPEZ9xkp_zshvalYpDENkmMbsYo9t4K_Tb4Oc31p5gR9f2v3mH2AzkLcl-8nds_4DEcjCoyqhkAOjFuQIQpx5a-Q"/>
+</div>
+</header>
+<!-- Workspace Content -->
+<main class="flex-1 p-space-md lg:p-space-lg flex flex-col gap-space-md max-w-[1600px] w-full mx-auto">
+<!-- Studio Top Header -->
+<section class="glass-panel rounded-xl px-space-lg py-space-md flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+<div class="flex flex-wrap items-center gap-3">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-title-md font-title-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Circuit Theory</a>
+<span class="text-outline">/</span>
+<span class="text-primary font-semibold">Week 3: Thevenin &amp; Norton</span>
+</nav>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning/15 text-status-ai-unreviewed text-label-sm font-label-sm border border-warning/30">
+<span>AI draft – unreviewed ✨</span>
+</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-elevated text-primary-container text-label-lg font-label-lg hover:bg-surface-container-lowest transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+<span>Preview</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary shadow-sm transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="publish">publish</span>
+<span>Publish</span>
+</button>
+</div>
+</section>
+<!-- Sub-bar: CLO Tags, Language, Level -->
+<section class="glass-panel rounded-xl px-space-lg py-2.5 flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant mr-1">Aligned Outcomes:</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-label-sm font-label-sm">
+<span>CLO2 ✓</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-label-sm font-label-sm">
+<span>CLO3 ✓</span>
+</span>
+</div>
+<div class="flex items-center gap-4 text-label-sm font-label-sm text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="language">language</span>
+<span>Language: <strong class="text-on-surface font-semibold">EN</strong></span>
+</div>
+<span class="text-outline-variant">|</span>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="school">school</span>
+<span>Level: <strong class="text-on-surface font-semibold">Diploma</strong></span>
+</div>
+</div>
+</section>
+<!-- 3-Pane Glassmorphic Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md flex-1 items-start">
+<!-- Left Pane: Outline (3 cols) -->
+<aside class="lg:col-span-3 glass-panel rounded-xl p-space-md flex flex-col gap-3">
+<div class="flex items-center justify-between px-2 pb-2 border-b border-outline-variant/40">
+<h2 class="text-title-md font-title-md text-on-surface">Outline</h2>
+<span class="text-label-sm font-label-sm text-on-surface-variant">5 sections</span>
+</div>
+<ul class="flex flex-col gap-1.5" id="outline-list">
+<li>
+<button class="outline-item w-full text-left px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-lowest/70 hover:text-on-surface flex items-center justify-between transition-all" data-section="1" type="button">
+<span>1 Intro</span>
+<span class="w-2 h-2 rounded-full bg-status-published"></span>
+</button>
+</li>
+<li>
+<button class="outline-item w-full text-left px-3 py-2.5 rounded-lg text-label-lg font-label-lg bg-primary-fixed/60 text-primary font-semibold border-l-2 border-primary-container flex items-center justify-between transition-all" data-section="2" type="button">
+<span>2 Theory</span>
+<span class="w-2 h-2 rounded-full bg-status-ai-unreviewed"></span>
+</button>
+</li>
+<li>
+<button class="outline-item w-full text-left px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-lowest/70 hover:text-on-surface flex items-center justify-between transition-all" data-section="3" type="button">
+<span>3 Examples</span>
+<span class="w-2 h-2 rounded-full bg-status-draft"></span>
+</button>
+</li>
+<li>
+<button class="outline-item w-full text-left px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-lowest/70 hover:text-on-surface flex items-center justify-between transition-all" data-section="4" type="button">
+<span>4 Check Qs</span>
+<span class="w-2 h-2 rounded-full bg-status-draft"></span>
+</button>
+</li>
+<li>
+<button class="outline-item w-full text-left px-3 py-2.5 rounded-lg text-label-lg font-label-lg text-on-surface-variant hover:bg-surface-container-lowest/70 hover:text-on-surface flex items-center justify-between transition-all" data-section="5" type="button">
+<span>5 Summary</span>
+<span class="w-2 h-2 rounded-full bg-status-draft"></span>
+</button>
+</li>
+</ul>
+</aside>
+<!-- Center Pane: Block Editor (6 cols) -->
+<section class="lg:col-span-6 glass-panel rounded-xl p-space-lg flex flex-col gap-space-md min-h-[540px]">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/40">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Block Editor</span>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="cloud_done">cloud_done</span>
+<span>Saved just now</span>
+</div>
+</div>
+<!-- Heading Block -->
+<div class="glass-elevated rounded-xl p-space-md border border-warning/30 shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<h1 class="text-headline-md font-headline-md text-on-surface">## Thevenin's Theorem</h1>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning/15 text-status-ai-unreviewed text-label-sm font-label-sm">
+                  AI draft – unreviewed ✨
+                </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant leading-relaxed">
+                Any linear two-terminal bilateral DC circuit can be replaced by an equivalent circuit consisting of a single independent voltage source <span class="font-code-md text-code-md text-primary-container">V_th</span> in series with a single equivalent resistor <span class="font-code-md text-code-md text-primary-container">R_th</span>.
+              </p>
+</div>
+<!-- LaTeX Equation Block -->
+<div class="bg-surface-container-lowest/90 rounded-xl p-space-md border border-outline-variant/60">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]" data-icon="functions">functions</span>
+<span>LaTeX Equation Block</span>
+</span>
+<span class="text-label-sm font-label-sm text-primary-container">KaTeX</span>
+</div>
+<div class="bg-surface-container-low rounded-lg px-4 py-3 text-center border border-outline-variant/40">
+<code class="font-code-md text-code-md text-primary font-medium tracking-wide">
+                  V_th = V_oc,    R_th = R_eq
+                </code>
+</div>
+</div>
+<!-- SI Unit Callout -->
+<div class="rounded-xl p-space-md bg-secondary-container/30 border border-secondary/30 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px] mt-0.5" data-icon="electric_bolt">electric_bolt</span>
+<div>
+<div class="text-label-lg font-label-lg text-on-secondary-container font-semibold mb-0.5">SI Unit &amp; Practical Reference</div>
+<p class="text-body-md font-body-md text-on-secondary-fixed">
+                  Standard Malaysian single-phase supply: <strong class="font-code-md text-code-md">230 V / 50 Hz mains, 4.7 kΩ</strong> load reference.
+                </p>
+</div>
+</div>
+<!-- + Add block button -->
+<button class="mt-auto w-full py-3 rounded-xl border border-dashed border-outline-variant hover:border-primary-container hover:bg-surface-container-lowest/70 text-primary-container text-label-lg font-label-lg flex items-center justify-center gap-2 transition-all duration-200 active:scale-99" id="add-block-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span>+ Add block</span>
+</button>
+</section>
+<!-- Right Pane: AI Co-pilot (3 cols) -->
+<aside class="lg:col-span-3 glass-elevated rounded-xl p-space-md flex flex-col gap-space-md shadow-sm">
+<div class="flex items-center justify-between pb-2 border-b border-outline-variant/40">
+<h2 class="text-title-md font-title-md text-primary flex items-center gap-1.5">
+<span>✨ AI Co-pilot</span>
+</h2>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container text-label-sm font-label-sm">Ready</span>
+</div>
+<!-- Mode Selector -->
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Mode</label>
+<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/60">
+<span class="text-label-lg font-label-lg text-on-surface">Sources-only</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="verified_user">verified_user</span>
+</div>
+</div>
+<!-- Sources Checked -->
+<div class="flex flex-col gap-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Sources checked</label>
+<label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-surface-container-lowest/80 border border-outline-variant/50 cursor-pointer hover:border-primary-container/50 transition-colors">
+<input checked="" class="rounded text-primary-container focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="material-symbols-outlined text-[18px] text-danger" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-body-md font-body-md text-on-surface truncate">Ch3_Thevenin.pdf</span>
+</label>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Quick Actions</label>
+<button class="w-full py-2.5 px-3 rounded-xl bg-secondary text-on-secondary text-label-lg font-label-lg flex items-center justify-center gap-2 hover:bg-on-secondary-container transition-all duration-200 active:scale-95 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span>Generate notes</span>
+</button>
+<button class="w-full py-2.5 px-3 rounded-xl glass-panel text-primary-container text-label-lg font-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-lowest transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="playlist_add">playlist_add</span>
+<span>Add 3 examples</span>
+</button>
+<button class="w-full py-2.5 px-3 rounded-xl glass-panel text-primary-container text-label-lg font-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-lowest transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="quiz">quiz</span>
+<span>Make 5 Qs</span>
+</button>
+</div>
+<!-- History Dropdown -->
+<div class="pt-2 border-t border-outline-variant/40 flex flex-col gap-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant" for="ai-history">History</label>
+<select class="w-full rounded-xl bg-surface-container-lowest border-outline-variant/60 text-body-md font-body-md text-on-surface focus:border-primary-container focus:ring-primary-container" id="ai-history">
+<option>v3 — Thevenin Theory Draft (10:42 AM)</option>
+<option>v2 — Added LaTeX Equations (10:15 AM)</option>
+<option>v1 — Initial Outline from PDF (09:50 AM)</option>
+</select>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+<script>
+    // Interactive outline selection
+    document.querySelectorAll('.outline-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.outline-item').forEach(item => {
+          item.classList.remove('bg-primary-fixed/60', 'text-primary', 'font-semibold', 'border-l-2', 'border-primary-container');
+          item.classList.add('text-on-surface-variant');
+        });
+        btn.classList.remove('text-on-surface-variant');
+        btn.classList.add('bg-primary-fixed/60', 'text-primary', 'font-semibold', 'border-l-2', 'border-primary-container');
+      });
+    });
+  </script>
+</body></html>

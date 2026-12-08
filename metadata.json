@@ -1,0 +1,6 @@
+{
+  "name": "TeachStudio — UniKL BMI Engineering LMS",
+  "description": "AI-assisted engineering LMS and OBE attainment studio for UniKL BMI lecturers and students, featuring Lecturer Dashboard, AI Material Studio, Quiz Builder, Student Quiz Portal, and OBE Analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
